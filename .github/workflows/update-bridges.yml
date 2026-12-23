@@ -1,0 +1,34 @@
+name: Update Tor Bridges
+
+on:
+  schedule:
+    - cron: '0 6 * * *'      # daily, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bridges
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch bridges & rotate torrc history
+        run: python3 scripts/update_bridges.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add torrc/
+          if git diff --cached --quiet; then
+            echo "No changes — nothing to commit."
+          else
+            git commit -m "torrc: update bridges $(date -u +%Y-%m-%d)"
+            git push
+          fi
