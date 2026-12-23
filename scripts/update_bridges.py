@@ -109,6 +109,10 @@ def rotate_and_write(content: str) -> None:
 
 
 def main() -> int:
+    # Ensure torrc/ exists even on no-op days, so `git add torrc/` in the
+    # workflow never fails on a fresh repo.
+    TORRC_DIR.mkdir(parents=True, exist_ok=True)
+
     html = fetch_html()
     bridges = extract_bridges(html)
 
