@@ -1,0 +1,26 @@
+SOCKSPort 9050
+
+# 2. FORCE Tor to get directory info via bridges (CRITICAL)
+UseBridges 1
+# FetchDirInfoEarly 1
+# FetchUselessDescriptors 1
+
+# 4. Optional: Reduce IPv6 preference if issues persist
+# ClientPreferIPv6ORPort 0
+# ClientPreferIPv6DirPort 0
+# GeoIPFile E:\Tor Browser\Browser\TorBrowser\Data\Tor\geoip
+# GeoIPv6File E:\Tor Browser\Browser\TorBrowser\Data\Tor\geoip6
+
+Log notice stdout
+
+# Registers the lyrebird executable to handle both WebTunnel and obfs4 protocols
+ClientTransportPlugin webtunnel exec .\pluggable_transports\lyrebird.exe
+ClientTransportPlugin obfs4 exec .\pluggable_transports\lyrebird.exe
+
+# 3. Add your own bridge lines here (Fixed with 'Bridge' prefix)
+Bridge webtunnel [2001:db8:ced9:86e5:63a9:6c8b:770e:5ea6]:443 5BA617D278F06FDE8448D8C06E4B3F275A4CA474 url=https://annefrankbakery.com ver=0.0.7
+Bridge webtunnel [2001:db8:6d8e:6634:691b:dc7f:6c25:fb29]:443 B21C146831B809CE3207F177CE39E6CA5460627E url=https://bubatz.legal/maTXktEDbbS5FInhNhO2TPtF ver=0.0.3
+
+
+# Conjure pluggable transport
+# ClientTransportPlugin conjure exec F:/Programs/tor/tor/pluggable_transports/conjure-client.exe -registerURL https://registration.refraction.network/api
