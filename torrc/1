@@ -18,10 +18,10 @@ ClientTransportPlugin webtunnel exec .\pluggable_transports\lyrebird.exe
 ClientTransportPlugin obfs4 exec .\pluggable_transports\lyrebird.exe
 
 # 3. Add your own bridge lines here (Fixed with 'Bridge' prefix)
+Bridge webtunnel [2001:db8:c525:22a6:6b6a:e916:9ef7:8152]:443 8A1EE5824071CA39E7D76BD579FB2AEF2B52E524 url=https://c.img-cdn.net/yE4s7KehTFyj/ ver=0.0.2
+Bridge webtunnel [2001:db8:78c0:7736:3c2c:420f:5b90:24a1]:443 6376573513627076B864E0D46F8F56250B72CE00 url=https://cats.kittyandcorgi.org/Q1xxtYW0JKZgNDbRfwQTpG4M ver=0.0.6
 Bridge webtunnel [2001:db8:c6a2:a5d6:dc85:eebc:2be0:a25f]:443 DF343521735ABE129910A998817B3A93AA2390FE url=https://test.coellen.xyz/TZtZxBaPBX5YXLqUiTVCYn6ftXc5vaa9 ver=0.0.5
 Bridge webtunnel [2001:db8:431d:b541:fd22:4c10:613f:e2aa]:443 7301371042C1D22B15F3024CC5D2DA068840EC37 url=https://mab.libertasforge.org/Ry5QuQDo5NYmKBmVVMFgyFTM ver=0.0.7
-Bridge webtunnel [2001:db8:e4ed:896c:b394:b600:875a:b4cd]:443 E2D2B2DEC967F4183969249FB26270F31C5C6D00 url=https://zugsa3.randomcdn.lol/KA0ETJSR8ZObcxJMCAwgblsW ver=0.0.7
-Bridge webtunnel [2001:db8:f37a:49d9:c85f:3e7b:eb39:853e]:443 7E8CB9592C97B8ADD03D374A8E207CAAE5121336 url=https://gia.shallotfarm.org/3IMx3r7r1hKVsW136nx9vVMD ver=0.0.1
 
 
 # Conjure pluggable transport
